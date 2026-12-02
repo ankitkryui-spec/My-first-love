@@ -145,61 +145,40 @@ Thank you for being my favourite notification and my favourite part of the day.
 <script>
 const song=document.getElementById('song');
 const playBtn=document.getElementById('playBtn');
-const songFile=document.getElementById('songFile');
-const musicNote=document.getElementById('musicNote');
 const musicStatus=document.getElementById('musicStatus');
-const trackName=document.getElementById('trackName');
 const miniMusic=document.getElementById('miniMusic');
-let currentSongUrl=null;
+
+song.src="assets/Lauv_-_I_Like_Me_Better_[Official_Audio]_MP3_256kbps_128k.mp3";
 song.volume=0.45;
 
-songFile.addEventListener('change',e=>{
-  const f=e.target.files && e.target.files[0];
-  if(!f)return;
-  if(currentSongUrl)URL.revokeObjectURL(currentSongUrl);
-  currentSongUrl=URL.createObjectURL(f);
-  song.src=currentSongUrl;
-  song.load();
-  trackName.textContent='♪ '+f.name;
-  musicNote.textContent='Your song is ready to play in the background while you explore the page. ♡';
-  musicStatus.textContent='Tap “Start background music” when you are ready.';
-  playBtn.textContent='▶ Start background music';
-  miniMusic.classList.add('visible');
-});
+document.getElementById('trackName').textContent="♪ Lauv - I Like Me Better";
 
 document.getElementById('volumeControl').addEventListener('input',e=>{
   song.volume=Number(e.target.value);
 });
 
 playBtn.addEventListener('click',async()=>{
-  if(!song.src){
-    musicStatus.textContent='Choose a song from your device first. ♡';
-    return;
-  }
   if(song.paused){
     try{
       await song.play();
       playBtn.textContent='Ⅱ Pause music';
       musicStatus.textContent='♪ Background music is playing';
       miniMusic.textContent='Ⅱ Pause music';
+      miniMusic.classList.add('visible');
     }catch(err){
-      musicStatus.textContent='The browser could not play this file. Try choosing another audio file.';
+      musicStatus.textContent='Unable to play song. Check the MP3 filename and assets folder.';
     }
   }else{
     song.pause();
-    playBtn.textContent='▶ Resume background music';
+    playBtn.textContent='▶ Resume music';
     musicStatus.textContent='Music paused';
     miniMusic.textContent='▶ Resume music';
   }
 });
+
 miniMusic.addEventListener('click',()=>{
-  if(!song.src)return;
-  if(song.paused)playBtn.click();
+  if(song.paused) playBtn.click();
   else playBtn.click();
-});
-song.addEventListener('ended',()=>{
-  playBtn.textContent='▶ Start background music';
-  musicStatus.textContent='Song finished';
 });
 document.getElementById('revealBtn').addEventListener('click',()=>{
   const m=document.getElementById('hiddenMessage');m.style.display='block';
